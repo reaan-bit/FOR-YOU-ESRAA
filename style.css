@@ -1,0 +1,322 @@
+:root {
+    --primary-pink: #ff85a2;
+    --soft-pink: #fce4ec;
+    --deep-red: #d81b60;
+    --gold: #ffd700;
+    --white: #ffffff;
+    --glass: rgba(255, 255, 255, 0.2);
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Amiri', 'Cairo', serif;
+}
+
+body {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #fce4ec 100%);
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+#bg-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Gift Box Styles */
+.gift-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.5s ease;
+}
+
+.gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 200px;
+    height: 150px;
+    background: var(--primary-pink);
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+.gift-lid {
+    position: absolute;
+    bottom: 140px;
+    width: 220px;
+    height: 40px;
+    background: var(--deep-red);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    border-radius: 5px;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ribbon-vertical {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 100%;
+    background: var(--deep-red);
+}
+
+.ribbon-horizontal {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 30px;
+    background: var(--deep-red);
+}
+
+.bow {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+}
+
+.bow-left,
+.bow-right {
+    width: 50px;
+    height: 50px;
+    border: 8px solid var(--deep-red);
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(45deg);
+    margin: 0 -5px;
+}
+
+.bow-right {
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+}
+
+/* Pull Ribbon Interaction */
+.pull-ribbon {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--deep-red);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+    z-index: 20;
+    border: 2px solid var(--deep-red);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.pull-ribbon::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 15px solid var(--gold);
+}
+
+.pull-ribbon:active {
+    cursor: grabbing;
+}
+
+/* Hidden Content */
+.content-container {
+    position: absolute;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.5) translateY(100px);
+    transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.content-container.revealed {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid var(--primary-pink);
+    margin: 0 auto 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.profile-pic:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--primary-pink);
+}
+
+.profile-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.romantic-message {
+    color: var(--deep-red);
+    font-size: 1.4rem;
+    line-height: 1.8;
+    margin-top: 20px;
+    text-align: right;
+    direction: rtl;
+}
+
+.romantic-message h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--deep-red);
+}
+
+/* Floating Particles */
+.particle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+        scale: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Interactive Floating Text */
+.floating-text {
+    position: absolute;
+    color: var(--deep-red);
+    font-weight: bold;
+    pointer-events: none;
+    animation: fadeUp 2s forwards;
+    z-index: 1000;
+    white-space: nowrap;
+}
+
+@keyframes fadeUp {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+}
+
+/* Sparkle Effect */
+.sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    filter: blur(1px);
+}
+
+/* Music Toggle */
+.music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: var(--glass);
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 1000;
+    font-size: 1.5rem;
+    color: var(--deep-red);
+    transition: transform 0.3s;
+}
+
+.music-toggle:hover {
+    transform: scale(1.1);
+}
+
+.music-toggle.playing {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(216, 27, 96, 0.4);
+    }
+
+    70% {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 10px rgba(216, 27, 96, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(216, 27, 96, 0);
+    }
+}
